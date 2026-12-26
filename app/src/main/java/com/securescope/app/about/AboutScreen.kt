@@ -37,10 +37,7 @@ fun AboutScreen(onBack: () -> Unit) {
             Text("Version: 1.0.0 – Foundation Specification")
             Text("Principle: Evidence Before Claims.", color = MaterialTheme.colorScheme.primary)
             Text(
-                "Status:
-• Phase 1 (Foundation & Core Architecture): Implemented
-• Phases 2–10: Planned, not implemented
-• Security Certification: Not issued",
+                text = "Status:\n• Phase 1 (Foundation & Core Architecture): Implemented\n• Phases 2–10: Planned, not implemented\n• Security Certification: Not issued",
                 style = MaterialTheme.typography.bodyMedium
             )
             Text(
