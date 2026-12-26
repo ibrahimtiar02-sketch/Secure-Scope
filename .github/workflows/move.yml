@@ -1,0 +1,19 @@
+name: Move project to root
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          SRC="SecureScope-Phase1-Hardened/SECURE-SCOPE"
+          rsync -a --exclude='.git' --exclude='.github' "$SRC/" ./
+          rm -rf SecureScope-Phase1-Hardened
+          chmod +x gradlew
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Move project to root"
+          git push
